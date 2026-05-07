@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Ventures - Strategic Wealth Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0b513d;
+            --primary-light: #064e3b;
+            --accent-green: #95d3ba;
+            --accent-gold: #e9c349;
+            --text-light: #e5e2e1;
+            --text-muted: #bfc9c3;
+            --text-placeholder: #6b7280;
+            --bg-dark: #0e0e0e;
+            --bg-darker: #0a0a0a;
+            --border-light: rgba(255, 255, 255, 0.1);
+            --border-lighter: rgba(255, 255, 255, 0.05);
+            --overlay-dark: rgba(19, 19, 19, 0.8);
+            --overlay-light: rgba(42, 42, 42, 0.5);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background-color: var(--bg-darker);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Hanken Grotesk', 'Trebuchet MS', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -1.28px;
+            line-height: 1.25;
+        }
+
+        h2 {
+            font-family: 'Hanken Grotesk', 'Trebuchet MS', sans-serif;
+            font-size: 40px;
+            font-weight: 600;
+            letter-spacing: -0.4px;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.56;
+        }
+
+        h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        p {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .section {
+            position: relative;
+            background-color: var(--bg-dark);
+            padding: 80px 32px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #hero {
+            position: relative;
+            padding: 80px 32px;
+            background: linear-gradient(
+                135deg,
+                rgba(6, 78, 59, 0.15) 0%,
+                rgba(8, 44, 35, 0.575) 35%,
+                rgba(9, 27, 22, 0.7875) 52.5%,
+                rgba(10, 10, 10, 1) 70%
+            );
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(233, 195, 73, 0.1);
+            padding: 4px 24px;
+            border-radius: 9999px;
+            width: fit-content;
+        }
+
+        .hero-badge span {
+            font-size: 16px;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            color: var(--text-light);
+        }
+
+        .hero-title .accent {
+            color: var(--accent-green);
+        }
+
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.56;
+        }
+
+        .hero-quote {
+            border-left: 2px solid rgba(149, 211, 186, 0.3);
+            padding-left: 26px;
+            font-style: italic;
+            font-size: 16px;
+            color: rgba(191, 201, 195, 0.8);
+            line-height: 1.5;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 24px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 24px 48px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            color: var(--text-light);
+            box-shadow: 0px 10px 15px -3px rgba(149, 211, 186, 0.2), 0px 4px 6px -4px rgba(149, 211, 186, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 15px 25px -3px rgba(149, 211, 186, 0.3), 0px 6px 8px -4px rgba(149, 211, 186, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--overlay-dark);
+            color: var(--text-light);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border-light);
+        }
+
+        .hero-right {
+            position: relative;
+            animation: slideInRight 0.8s ease-out 0.2s both;
+        }
+
+        .hero-image-wrapper {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 25px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-info-box {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 25px;
+            position: absolute;
+            bottom: -40px;
+            left: -40px;
+            width: 224px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-title {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 12px;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .info-list li {
+            list-style: none;
+            line-height: 1.5;
+        }
+
+        /* Company Overview Section */
+        #overview {
+            padding: 80px 32px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .overview-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .overview-title {
+            color: var(--text-light);
+        }
+
+        .overview-description {
+            font-size: 18px;
+            line-height: 1.56;
+        }
+
+        .why-choose {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .why-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 4px;
+            align-items: flex-start;
+            padding: 12px 0;
+        }
+
+        .feature-icon {
+            width: 16.425px;
+            height: 9.019px;
+            flex-shrink: 0;
+            margin-top: 6px;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .overview-right {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .service-card {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid var(--border-lighter);
+            border-radius: 24px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .service-card:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .service-card:nth-child(even) {
+            animation-delay: 0.2s;
+            margin-top: 24px;
+        }
+
+        .service-card:hover {
+            background: rgba(149, 211, 186, 0.05);
+            border-color: rgba(149, 211, 186, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            width: 25px;
+            height: 25px;
+            margin-bottom: 4px;
+        }
+
+        .service-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Consultation Form Section */
+        #consultation {
+            padding: 80px 32px;
+        }
+
+        .form-section {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 2fr 3fr;
+            min-height: 602px;
+        }
+
+        .form-left {
+            background: linear-gradient(124.179deg, rgb(11, 81, 61) 0%, rgb(10, 10, 10) 100%);
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 48px;
+        }
+
+        .form-title {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .form-description {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .form-contact {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .contact-icon-wrapper {
+            background: rgba(149, 211, 186, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .contact-info h4 {
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .form-right {
+            backdrop-filter: blur(6px);
+            background: var(--overlay-light);
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .form-input {
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 27px 25px;
+            font-size: 16px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-placeholder);
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(10, 10, 10, 0.7);
+            border-color: var(--accent-green);
+        }
+
+        .form-select {
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            padding: 27px 25px;
+            font-size: 16px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            appearance: none;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2395d3ba' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 25px center;
+            background-size: 24px;
+            padding-right: 60px;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent-green);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .form-submit {
+            background: var(--accent-green);
+            color: #003829;
+            padding: 24px;
+            border-radius: 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .form-submit:hover {
+            background: #7ac9a5;
+            transform: translateY(-2px);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-status {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(149, 211, 186, 0.2);
+            color: var(--accent-green);
+            display: block;
+        }
+
+        .form-status.error {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ff6b6b;
+            display: block;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            padding: 80px 32px;
+        }
+
+        .testimonials-header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .testimonials-header h2 {
+            color: var(--text-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border-radius: 24px;
+            border: 1px solid var(--border-lighter);
+            padding: 49px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:nth-child(1),
+        .testimonial-card:nth-child(3) {
+            border-left: 4px solid var(--accent-green);
+        }
+
+        .testimonial-card:nth-child(2),
+        .testimonial-card:nth-child(4) {
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .testimonial-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .testimonial-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .testimonial-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .testimonial-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .testimonial-author {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .author-avatar.green {
+            background: rgba(6, 78, 59, 0.2);
+        }
+
+        .author-avatar.gold {
+            background: rgba(233, 195, 73, 0.2);
+        }
+
+        .author-info h4 {
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+
+        .author-title {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* FAQ Section */
+        #faq {
+            padding: 80px 32px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .faq-header h2 {
+            color: var(--text-light);
+        }
+
+        .faq-container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid var(--border-lighter);
+            border-top: 2px solid var(--border-lighter);
+            border-radius: 24px;
+            padding: 26px 25px;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .faq-item:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .faq-item:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .faq-item:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .faq-item:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .faq-item:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .faq-item:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .faq-item:hover {
+            background: rgba(149, 211, 186, 0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .faq-question h3 {
+            color: var(--text-light);
+            flex: 1;
+        }
+
+        .faq-toggle {
+            width: 12px;
+            height: 7.4px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            margin-top: 0;
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 16px;
+        }
+
+        /* Social Media Section */
+        #social {
+            padding: 80px 32px;
+            background: var(--bg-darker);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-background {
+            position: absolute;
+            inset: 0;
+            opacity: 0.05;
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: -1.28px;
+            line-height: 1.125;
+            color: var(--text-light);
+            white-space: nowrap;
+            animation: scroll 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .social-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .social-header {
+            text-align: center;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .social-header h2 {
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .social-description {
+            max-width: 672px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+
+        .social-card {
+            backdrop-filter: blur(20px);
+            background: var(--overlay-dark);
+            border: 1px solid var(--border-lighter);
+            border-radius: 24px;
+            padding: 49px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .social-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .social-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .social-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .social-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .social-card:hover {
+            transform: translateY(-4px);
+            background: rgba(149, 211, 186, 0.05);
+        }
+
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 20px;
+        }
+
+        .social-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .social-description-small {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            line-height: 1.33;
+        }
+
+        .btn-follow {
+            background: var(--accent-gold);
+            color: #3c2f00;
+            padding: 24px 48px;
+            border-radius: 24px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            text-decoration: none;
+        }
+
+        .btn-follow:hover {
+            background: #f0d35f;
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 40px;
+                letter-spacing: -0.8px;
+            }
+
+            h2 {
+                font-size: 32px;
+                letter-spacing: -0.32px;
+            }
+
+            .section {
+                padding: 48px 24px;
+            }
+
+            .hero-content,
+            .overview-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .form-left,
+            .form-right {
+                padding: 40px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .overview-right {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero-image-wrapper {
+                aspect-ratio: 1;
+            }
+
+            .hero-info-box {
+                position: static;
+                width: 100%;
+                margin-top: 24px;
+            }
+
+            .faq-container {
+                padding: 0 16px;
+            }
+
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 32px 16px;
+            }
+
+            .hero-content,
+            .overview-grid {
+                gap: 32px;
+            }
+
+            .form-left,
+            .form-right {
+                padding: 24px;
+            }
+
+            .btn {
+                padding: 16px 24px;
+                font-size: 14px;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            .form-input,
+            .form-select {
+                padding: 16px 16px;
+                font-size: 14px;
+            }
+
+            .testimonial-card,
+            .service-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span>Strategic Wealth Management</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Build Wealth.<br>
+                    Reduce Risk. Plan<br>
+                    Your Future With<br>
+                    <span class="accent">Confidence.</span>
+                </h1>
+
+                <p class="hero-description">
+                    At Emerald Ventures, we help individuals, families, and business owners make smarter financial decisions through strategic financial planning, mutual funds, insurance solutions, retirement planning, and portfolio management services.
+                </p>
+
+                <div class="hero-quote">
+                    <p>Financial growth isn't just about earning more — it's about planning smarter. Whether you're building wealth, securing your family, or preparing for retirement, we create personalized financial strategies designed around your goals.</p>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('consultation').scrollIntoView({behavior: 'smooth'})">
+                        Book a Free Consultation
+                    </button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('overview').scrollIntoView({behavior: 'smooth'})">
+                        Explore Our Services
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-image-wrapper">
+                    <img class="hero-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 518 518'%3E%3Crect fill='%23064e3b' width='518' height='518'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='32' fill='%2395d3ba' opacity='0.3'%3EFinancial Growth Chart%3C/text%3E%3C/svg%3E" alt="Hero Image">
+                </div>
+
+                <div class="hero-info-box">
+                    <div class="info-title">
+                        <span>✓</span>
+                        <span>Trusted Guidance</span>
+                    </div>
+                    <ul class="info-list">
+                        <li>• Personalized Financial Strategies</li>
+                        <li>• Long-Term Wealth Planning</li>
+                        <li>• Trusted Investment Guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <div class="overview-grid">
+                <div class="overview-left">
+                    <h2 class="overview-title">
+                        Your Trusted Financial Growth Partner
+                    </h2>
+
+                    <p class="overview-description">
+                        At Emerald Ventures, we believe financial planning should feel simple, transparent, and empowering — not overwhelming. We work closely with professionals, entrepreneurs, families, and growing businesses to help them create stronger financial foundations and long-term wealth strategies.
+                    </p>
+
+                    <div class="why-choose">
+                        <div class="why-label">Why Clients Choose Us</div>
+                        <div class="features-grid">
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 13l4 4L19 7" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="feature-text">Personalized financial guidance</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 13l4 4L19 7" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="feature-text">Clear and transparent planning</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 13l4 4L19 7" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="feature-text">Long-term wealth-focused<br>strategies</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 13l4 4L19 7" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="feature-text">Professional yet approachable<br>support</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 13l4 4L19 7" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="feature-text">Solutions designed around real<br>goals</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-right">
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">Financial Planning</h4>
+                    </div>
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">Mutual Funds</h4>
+                    </div>
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">Insurance Planning</h4>
+                    </div>
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">Retirement Planning</h4>
+                    </div>
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">PMS Services</h4>
+                    </div>
+                    <div class="service-card">
+                        <svg class="service-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2v20M2 12h20" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <h4 class="service-title">Goal-Based Wealth</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Form Section -->
+    <section id="consultation" class="section">
+        <div class="form-section">
+            <div class="form-container">
+                <div class="form-left">
+                    <div>
+                        <h2 class="form-title">Let's Build Your Financial Roadmap</h2>
+                    </div>
+
+                    <p class="form-description">
+                        Schedule a private session with our senior experts to map out your journey to long-term prosperity.
+                    </p>
+
+                    <div class="form-contact">
+                        <div class="contact-icon-wrapper">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="contact-info">
+                            <h4>+91 Chennai Office</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-right">
+                    <form id="consultationForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name</label>
+                                <input class="form-input" type="text" id="name" name="name" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input class="form-input" type="tel" id="phone" name="phone" placeholder="+91 00000 00000" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input class="form-input" type="email" id="email" name="email" placeholder="email@address.com" required>
+                        </div>
+
+                        <button class="form-submit" type="submit">Schedule My Consultation</button>
+                        <div class="form-status" id="formStatus"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2>Voices of Trust</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <div class="author-avatar green">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="8" cy="8" r="7" stroke="#95d3ba" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="author-info">
+                            <h4>Rahul Verma</h4>
+                            <div class="author-title">Working Professional</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Emerald Ventures simplified my tax planning and mutual fund investments. For the first time, I actually understand where my money is going and why."
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <div class="author-avatar gold">
+                            <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="9" cy="8" r="7" stroke="#e9c349" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <div class="author-info">
+                            <h4>Sunita Reddy</h4>
+                            <div class="author-title">Business Owner</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "The retirement strategy they built for me gives me immense peace of mind. Their approach is professional, data-driven, and very approachable."
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <div class="author-avatar green">
+                            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 6h18" stroke="#95d3ba" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="author-info">
+                            <h4>Karthik S.</h4>
+                            <div class="author-title">Entrepreneur</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Their PMS solutions are top-notch. I've seen consistent performance even in volatile markets. Emerald is truly a partner in my growth."
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <div class="author-avatar gold">
+                            <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 1v18" stroke="#e9c349" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="author-info">
+                            <h4>Ananya Das</h4>
+                            <div class="author-title">Startup Founder</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">
+                        "Transparent, honest, and effective. The goal-based wealth strategies they created for my family have been life-changing. Highly recommended."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Investment Intelligence FAQ</h2>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>What services does Emerald Ventures offer?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        We offer comprehensive financial services including strategic financial planning, mutual fund investments, insurance solutions, retirement planning, portfolio management services (PMS), and goal-based wealth strategies tailored to your specific needs.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>How do you create personalized financial plans?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        We begin with in-depth consultations to understand your financial goals, risk tolerance, time horizon, and personal circumstances. Our expert advisors then craft customized strategies that align with your unique situation and aspirations.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Are mutual funds suitable for beginners?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! Mutual funds are excellent for beginners as they offer professional management, diversification, and lower entry barriers. We help beginners select appropriate funds based on their risk profile and investment objectives.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>Why is retirement planning important now?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Early retirement planning allows your investments more time to grow and compound. The sooner you start, the less you need to contribute monthly to reach your retirement goals, making it financially advantageous to begin planning now.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>What is PMS and is it right for me?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Portfolio Management Service (PMS) is personalized investment management for high-net-worth individuals. It's ideal if you have substantial assets and want dedicated professional management with customized strategies aligned to your goals.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <h3>How do I get started with a consultation?</h3>
+                        <svg class="faq-toggle" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1l5 5 5-5" stroke="#95d3ba" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="faq-answer">
+                        Simply scroll to the consultation form section above and fill in your details. Our team will reach out to schedule a private session with one of our senior experts. The initial consultation is completely free and without obligation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section id="social" class="section">
+        <div class="social-background">@EMERALDVENTURES @EMERALDVENTURES @EMERALDVENTURES</div>
+
+        <div class="social-content">
+            <div class="social-header">
+                <h2>Stay Connected</h2>
+                <p class="social-description">Follow Emerald Ventures for daily insights, market trends, and expert financial tips.</p>
+            </div>
+
+            <div class="social-grid">
+                <div class="social-card">
+                    <svg class="social-icon" viewBox="0 0 30 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 0c8.284 0 15 6.716 15 15s-6.716 15-15 15S0 23.284 0 15 6.716 0 15 0z" fill="#95d3ba" opacity="0.1"/>
+                        <path d="M15 3c6.627 0 12 5.373 12 12s-5.373 12-12 12S3 21.627 3 15 8.373 3 15 3z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="social-name">Instagram</div>
+                    <div class="social-description-small">Daily market bites and visual wealth strategies.</div>
+                </div>
+
+                <div class="social-card">
+                    <svg class="social-icon" viewBox="0 0 30 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 3a11.6 11.6 0 01-3.3.9 5.8 5.8 0 002.5-3.2 11.6 11.6 0 01-3.7 1.4 5.8 5.8 0 00-10.2 4v1.3A16.6 16.6 0 012 4.3c0 0-4.3 8.4 3.5 12.4a11.3 11.3 0 01-6.6-1.8v.7c0 2.8 2 5.2 4.7 5.8a5.8 5.8 0 001.6.2 5.7 5.7 0 001.5-.2 5.8 5.8 0 005.3 4c-2 1.6-4.6 2.4-7.2 2.4-.5 0-.9 0-1.4-.1 2.8 1.8 6 2.9 9.5 2.9 11.4 0 17.6-9.4 17.6-17.6 0-.3 0-.5 0-.8a12.5 12.5 0 003-3.2z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="social-name">YouTube</div>
+                    <div class="social-description-small">In-depth webinars and fund analysis videos.</div>
+                </div>
+
+                <div class="social-card">
+                    <svg class="social-icon" viewBox="0 0 30 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 1H2a2 2 0 00-2 2v24a2 2 0 002 2h26a2 2 0 002-2V3a2 2 0 00-2-2z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 12a6 6 0 1012 0 6 6 0 01-12 0z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="23.5" cy="5.5" r="1.5" fill="#95d3ba"/>
+                    </svg>
+                    <div class="social-name">LinkedIn</div>
+                    <div class="social-description-small">Professional insights for corporate investors.</div>
+                </div>
+
+                <div class="social-card">
+                    <svg class="social-icon" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28.5 7.7c-.5-2.4-2.3-4.3-4.7-4.8C21.3 2.6 15 2.6 15 2.6s-6.3 0-8.8.3c-2.4.5-4.2 2.4-4.7 4.8a56 56 0 000 14.6c.5 2.4 2.3 4.3 4.7 4.8 2.5.3 8.8.3 8.8.3s6.3 0 8.8-.3c2.4-.5 4.2-2.4 4.7-4.8a56 56 0 000-14.6z" stroke="#95d3ba" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.5 19l6-5-6-5v10z" fill="#95d3ba"/>
+                    </svg>
+                    <div class="social-name">WhatsApp</div>
+                    <div class="social-description-small">Real-time alerts and direct advisory support.</div>
+                </div>
+            </div>
+
+            <button class="btn-follow" onclick="alert('Follow us on WhatsApp for real-time financial updates!')">
+                Follow Emerald Ventures
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Google Apps Script Backend URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbypu0UZ7AIQkmSYyXHCAGzkcmij1vNHN0fvEbSjjsEaXYTY7s9g1b0tGDb0rTKzbDYOLw/exec';
+
+        /**
+         * Handle consultation form submission
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const form = event.target;
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const statusDiv = document.getElementById('formStatus');
+
+            // Validate inputs
+            if (!name || !email || !phone) {
+                showError(statusDiv, 'Please fill in all fields');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError(statusDiv, 'Please enter a valid email address');
+                return;
+            }
+
+            if (!isValidPhone(phone)) {
+                showError(statusDiv, 'Please enter a valid phone number');
+                return;
+            }
+
+            // Build URL with query parameters
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Submit form using fetch with GET and no-cors
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                showSuccess(statusDiv, 'Consultation scheduled successfully! Our team will contact you soon.');
+                form.reset();
+                document.getElementById('name').focus();
+            })
+            .catch(() => {
+                showError(statusDiv, 'Failed to submit form. Please try again.');
+            });
+        }
+
+        /**
+         * Display success message
+         */
+        function showSuccess(statusDiv, message) {
+            statusDiv.className = 'form-status success';
+            statusDiv.textContent = '✓ ' + message;
+            statusDiv.style.display = 'block';
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        /**
+         * Display error message
+         */
+        function showError(statusDiv, message) {
+            statusDiv.className = 'form-status error';
+            statusDiv.textContent = '✕ ' + message;
+            statusDiv.style.display = 'block';
+        }
+
+        /**
+         * Validate email format
+         */
+        function isValidEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        /**
+         * Validate phone format
+         */
+        function isValidPhone(phone) {
+            const cleaned = phone.replace(/[\s\-\(\)\.+]/g, '');
+            const digitCount = cleaned.replace(/\D/g, '').length;
+            return digitCount >= 7 && digitCount <= 15;
+        }
+
+        /**
+         * Toggle FAQ items
+         */
+        function toggleFAQ(element) {
+            element.classList.toggle('active');
+        }
+
+        /**
+         * Smooth scroll behavior enhancement
+         */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        /**
+         * Add page load animation
+         */
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
